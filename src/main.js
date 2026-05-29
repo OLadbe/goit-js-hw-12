@@ -49,6 +49,13 @@ userForm.addEventListener("submit", async (event) => {
     if (data.totalHits > per_page * page) {
       showLoadMoreButton();
     }
+    else {
+      hideLoadMoreButton();
+      iziToast.info({
+        message: "We're sorry, but you've reached the end of search results.",
+        position: 'topRight'
+      });
+    }
     userForm.reset();
   } catch (error) {
       hideLoader();
