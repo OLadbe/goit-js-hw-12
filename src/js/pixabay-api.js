@@ -9,10 +9,11 @@ const options = {
     safesearch: true,
 }
 
-export function getImagesByQuery(query) { 
-  const params = { ...options };
+export async function getImagesByQuery(query, page) { 
+  const params = { ...options, per_page: 15, page: page };
   params.q = query;
-  return axios.get('https://pixabay.com/api/', { params })
-    .then(response => response.data);
+  const response = await axios.get('https://pixabay.com/api/', { params});
+  return response.data;
+
 }
 

@@ -177,3 +177,69 @@ form input[name="search-text"]:focus {
   font-size: 12px;
   line-height: 1.33;
 }
+/* Контейнер для центрування кнопки на сторінці */
+.load-more-container {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0 48px 0;
+  /* Відступи, щоб кнопка не притискалася до галереї та низу сторінки */
+}
+
+/* Базовий стиль кнопки "Load more" */
+.btn-load-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 24px;
+  min-width: 150px;
+  height: 48px;
+
+  background-color: #4e75ff;
+  color: #ffffff;
+
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  /* Ефект тіні для об'єму */
+  box-shadow: 0px 4px 10px rgba(78, 117, 255, 0.2);
+
+  /* Плавний перехід для всіх ефектів */
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Стан Hover (наведення мишкою) */
+.btn-load-more:hover {
+  background-color: #6c8cff;
+  box-shadow: 0px 6px 14px rgba(78, 117, 255, 0.3);
+}
+
+/* Стан Active (момент кліку) — кнопка злегка просідає, створюючи фізичний відгук */
+.btn-load-more:active {
+  transform: scale(0.97);
+  box-shadow: 0px 2px 6px rgba(78, 117, 255, 0.2);
+}
+
+/* Стан Disabled (коли йде запит і кнопка заблокована) */
+.btn-load-more:disabled {
+  background-color: #cfd8dc;
+  color: #90a4ae;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Клас для приховування кнопки (поки немає результатів або коли колекція закінчилася) */
+.is-hidden {
+  display: none !important;
+}

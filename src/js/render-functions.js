@@ -59,3 +59,13 @@ export function showLoader() {
 export function hideLoader() { 
     loader.classList.add('is-hidden');
 }
+
+export function showLoadMoreButton() {
+    const loadMoreButton = document.querySelector('.btn-load-more');
+    loadMoreButton.classList.remove('is-hidden');
+}
+
+export function hideLoadMoreButton() {
+    const loadMoreButton = document.querySelector('.btn-load-more');
+    loadMoreButton.classList.add('is-hidden');
+}
